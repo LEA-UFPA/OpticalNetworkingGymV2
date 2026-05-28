@@ -42,7 +42,7 @@ class MarginSweepExperiment:
     topology_id: str = "nobel-eu"
     load: float = 210.0
     margins: float | tuple[float, ...] = DEFAULT_MARGINS
-    episodes_per_point: int = 10
+    episodes_per_point: int = 1
     episode_length: int = 1_000
     policy_name: str = "first_fit"
     measure_disruptions: bool = True

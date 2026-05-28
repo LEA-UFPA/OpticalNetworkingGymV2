@@ -195,7 +195,7 @@ def _cascading_drop_static_source() -> dict[str, object]:
     return {"table": table, "records": records}
 
 
-def _cascading_drop_config() -> ScenarioConfig:
+def _cascading_drop_config(*, margin: float = 0.0) -> ScenarioConfig:
     return ScenarioConfig(
         scenario_id="simulator_cascading_drop_static",
         topology_id="ring_4",
@@ -208,6 +208,7 @@ def _cascading_drop_config() -> ScenarioConfig:
         mask_mode=MaskMode.RESOURCE_ONLY,
         measure_disruptions=True,
         drop_on_disruption=True,
+        margin=margin,
     )
 
 
@@ -612,6 +613,53 @@ def test_simulator_drop_on_disruption_drops_worst_margin_first_then_recomputes(m
     assert tuple(sorted(simulator.state.active_services_by_id)) == (1, 2)
     assert tuple(sorted(simulator.state.disrupted_services_by_id)) == (0,)
     assert info["disrupted_or_dropped_services"] == 1
+
+
+def test_simulator_drop_on_disruption_uses_raw_minimum_osnr_not_admission_margin(monkeypatch) -> None:
+    simulator = Simulator(_cascading_drop_config(margin=2.0), _topology(), episode_length=2)
+    _, info = simulator.reset(seed=7)
+
+    assert simulator.state is not None
+
+    def evaluate_candidate_high(*_args, **_kwargs) -> QoTResult:
+        return QoTResult(osnr=25.0, ase=30.0, nli=20.0, meets_threshold=True)
+
+    refresh_calls: list[tuple[int, ...]] = []
+
+    def refresh_services_above_raw_threshold(state, service_ids):
+        call = tuple(service_ids)
+        refresh_calls.append(call)
+        if call == (0,):
+            return (ServiceQoTUpdate(service_id=0, osnr=7.0, ase=30.0, nli=20.0),)
+        raise AssertionError(f"unexpected refresh call {call!r}")
+
+    monkeypatch.setattr(simulator.qot_engine, "evaluate_candidate", evaluate_candidate_high)
+    monkeypatch.setattr(simulator.qot_engine, "refresh_services", refresh_services_above_raw_threshold)
+
+    _, _, terminated, truncated, info = _accept_at_slot(
+        simulator,
+        info["mask"],
+        path_index=0,
+        modulation_offset=0,
+        initial_slot=0,
+    )
+    assert terminated is False
+    assert truncated is False
+
+    _, _, terminated, truncated, info = _accept_at_slot(
+        simulator,
+        info["mask"],
+        path_index=0,
+        modulation_offset=0,
+        initial_slot=3,
+    )
+
+    assert terminated is True
+    assert truncated is False
+    assert refresh_calls == [(0,)]
+    assert tuple(sorted(simulator.state.active_services_by_id)) == (0, 1)
+    assert tuple(sorted(simulator.state.disrupted_services_by_id)) == ()
+    assert info["disrupted_or_dropped_services"] == 0
 
 
 def test_simulator_reject_action_records_rejection_and_negative_reward() -> None:

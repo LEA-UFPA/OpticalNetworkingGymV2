@@ -700,7 +700,7 @@ class Simulator:
                 modulation = service.modulation
                 if modulation is None:
                     continue
-                threshold = modulation.minimum_osnr + self.config.margin
+                threshold = modulation.minimum_osnr
                 if update.osnr >= threshold or update.service_id in self._disrupted_service_ids:
                     continue
                 candidate_failures.append((float(update.osnr - threshold), int(update.service_id)))
