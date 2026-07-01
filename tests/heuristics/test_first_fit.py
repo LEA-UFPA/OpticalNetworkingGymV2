@@ -5,7 +5,7 @@ import numpy as np
 from optical_networking_gym_v2 import make_env, set_topology_dir
 from optical_networking_gym_v2.heuristics import (
     build_runtime_heuristic_context,
-    select_disruption_aware_first_fit_action,
+    select_ff_qot_aware_action,
     select_first_fit_action,
     select_first_fit_runtime_action,
     select_highest_snr_first_fit_runtime_action,
@@ -28,7 +28,7 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-TOPOLOGY_DIR = PROJECT_ROOT.parent / "examples" / "topologies"
+TOPOLOGY_DIR = PROJECT_ROOT / "src" / "optical_networking_gym_v2" / "topologies"
 
 
 def test_select_first_fit_action_chooses_first_valid_non_reject() -> None:
@@ -148,7 +148,7 @@ def test_runtime_heuristic_context_exposes_current_analysis_without_extra_setup(
     assert metrics is not None
 
 
-def test_disruption_aware_first_fit_skips_first_valid_action_when_it_would_disrupt(monkeypatch) -> None:
+def test_ff_qot_aware_skips_first_valid_action_when_it_would_disrupt(monkeypatch) -> None:
     set_topology_dir(TOPOLOGY_DIR)
     env = make_env(
         topology_name="ring_4",
@@ -201,7 +201,7 @@ def test_disruption_aware_first_fit_skips_first_valid_action_when_it_would_disru
         fake_candidate_causes_disruption,
     )
 
-    action = select_disruption_aware_first_fit_action(context)
+    action = select_ff_qot_aware_action(context)
 
     assert action == second_action
 

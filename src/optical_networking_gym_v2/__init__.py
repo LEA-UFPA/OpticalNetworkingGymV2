@@ -51,9 +51,13 @@ _EXPORTS: dict[str, tuple[str, str]] = {
         ".heuristics.runtime_heuristics",
         "select_first_fit_action",
     ),
-    "select_disruption_aware_first_fit_action": (
+    "select_ff_qot_aware_action": (
         ".heuristics.runtime_heuristics",
-        "select_disruption_aware_first_fit_action",
+        "select_ff_qot_aware_action",
+    ),
+    "select_ff_qota_optimized_action": (
+        ".heuristics.runtime_heuristics_test",
+        "select_ff_qota_optimized_action",
     ),
     "select_highest_snr_first_fit_runtime_action": (
         ".heuristics.runtime_heuristics",

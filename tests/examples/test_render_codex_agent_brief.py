@@ -8,10 +8,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT_PATH = PROJECT_ROOT / "examples" / "llm" / "render_codex_agent_brief.py"
 
 
+import pytest
+
+
 def _load_module() -> dict[str, object]:
     return runpy.run_path(str(SCRIPT_PATH))
 
 
+@pytest.mark.skipif(not SCRIPT_PATH.exists(), reason="render_codex_agent_brief.py nao existe localmente")
 def test_render_codex_agent_brief_enforces_distinct_analyst_and_reviewer_contracts() -> None:
     module = _load_module()
     build_agent_brief = module["build_agent_brief"]

@@ -314,7 +314,7 @@ def run_episode_cases(
     total_steps = sum(int(case.base_scenario.episode_length) for case in cases)
     with sweep_utils.StepProgress(
         total=total_steps,
-        description="SBRT2026 margin",
+        description="LAOP2026 margin",
         interval=experiment.progress_interval,
         enabled=experiment.progress,
     ) as progress:
@@ -374,7 +374,7 @@ def run_margin_sweep(
     run = report_utils.create_experiment_run(
         script_path=SCRIPT_DIR / "osnr_margin_sweep.py",
         base_dir=resolved_experiment.output_dir,
-        family="SBRT2026",
+        family="LAOP2026",
         now=now,
         scenario_name="nobel_eu_disruptions",
         scenario_id=base_scenario.scenario_id,
@@ -436,7 +436,7 @@ def run_margin_sweep(
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="SBRT2026 OSNR margin sweep with first-fit.")
+    parser = argparse.ArgumentParser(description="LAOP2026 OSNR margin sweep with first-fit.")
     parser.add_argument("--policy", default=DEFAULT_POLICY_NAME, choices=(DEFAULT_POLICY_NAME,))
     parser.add_argument("--topology-id", default="nobel-eu")
     parser.add_argument("--episodes-per-margin", type=int, default=DEFAULT_EPISODES_PER_MARGIN)
@@ -466,8 +466,8 @@ def main() -> None:
         progress_interval=args.progress_interval,
     )
     outputs = run_margin_sweep(experiment=experiment)
-    print(f"SBRT2026 margin sweep episodes saved to: {outputs.episodes_csv}")
-    print(f"SBRT2026 margin sweep summary saved to: {outputs.summary_csv}")
+    print(f"LAOP2026 margin sweep episodes saved to: {outputs.episodes_csv}")
+    print(f"LAOP2026 margin sweep summary saved to: {outputs.summary_csv}")
 
 
 __all__ = [

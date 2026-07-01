@@ -33,7 +33,7 @@ class TraceDisruptionsRun:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Run SBRT2026 first-fit with disruption tracing on the v2 environment."
+        description="Run LAOP2026 first-fit with disruption tracing on the v2 environment."
     )
     parser.add_argument("--topology-id", default="nobel-eu")
     parser.add_argument("--load", type=float, required=True)
@@ -110,7 +110,7 @@ def run_trace(args: argparse.Namespace) -> TraceDisruptionsRun:
             for service_id, service in env.simulator.state.active_services_by_id.items()
         }
         trigger_request = env.simulator.current_request
-        action = sweep_utils.select_disruption_aware_first_fit_policy(env, info)
+        action = sweep_utils.select_ff_qot_aware_policy(env, info)
         _, _, terminated, truncated, info = env.step(action)
         statuses.append(str(info.get("status", "unknown")))
 

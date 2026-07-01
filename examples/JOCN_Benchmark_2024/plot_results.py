@@ -147,7 +147,7 @@ def plot_load(*, results_dir: Path, figures_dir: Path, topology_id: str) -> None
 
 
 def plot_heuristics(*, results_dir: Path, figures_dir: Path, topology_id: str) -> None:
-    summary = _read_latest_summary(results_dir, "SBRT2026", "judge_heuristics_load_sweep")
+    summary = _read_latest_summary(results_dir, "LAOP2026", "judge_heuristics_load_sweep")
     if summary is None:
         return
 

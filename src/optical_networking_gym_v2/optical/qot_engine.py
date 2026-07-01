@@ -453,7 +453,7 @@ class QoTEngine:
                     worst_link_nli_share = link_nli_share
 
         osnr = 10.0 * math.log10(1.0 / acc_gsnr)
-        ase = 10.0 * math.log10(1.0 / acc_ase)
+        ase = 10.0 * math.log10(1.0 / acc_ase) if acc_ase > 0.0 else 0.0
         nli = 10.0 * math.log10(1.0 / acc_nli) if acc_nli > 0.0 else 0.0
         total_nli_share = acc_nli / (acc_ase + acc_nli) if (acc_ase > 0.0 or acc_nli > 0.0) else 0.0
         return _MetricsSummary(

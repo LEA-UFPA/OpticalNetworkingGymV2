@@ -360,7 +360,7 @@ def _candidate_causes_disruption(
         state.apply_release(context.request.service_id)
 
 
-def select_disruption_aware_first_fit_action(
+def select_ff_qot_aware_action(
     source: OpticalEnv | Simulator | RuntimeHeuristicContext,
 ) -> int:
     context = build_runtime_heuristic_context(source)
@@ -565,7 +565,7 @@ def select_lowest_fragmentation_action(
 __all__ = [
     "RuntimeHeuristicContext",
     "build_runtime_heuristic_context",
-    "select_disruption_aware_first_fit_action",
+    "select_ff_qot_aware_action",
     "select_first_fit_action",
     "select_first_fit_decision",
     "select_highest_snr_first_fit_action",

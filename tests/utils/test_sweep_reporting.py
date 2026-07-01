@@ -56,9 +56,9 @@ def _double(value: int) -> int:
 
 def test_create_experiment_run_writes_standard_layout(tmp_path: Path) -> None:
     run = create_experiment_run(
-        script_path=Path("examples/SBRT2026/osnr_margin_sweep.py"),
+        script_path=Path("examples/LAOP2026/osnr_margin_sweep.py"),
         base_dir=tmp_path,
-        family="SBRT2026",
+        family="LAOP2026",
         now=datetime(2026, 5, 12, 14, 30),
         scenario_name="nobel_eu_baseline",
         scenario_id="nobel_eu_baseline_load400",
@@ -66,7 +66,7 @@ def test_create_experiment_run_writes_standard_layout(tmp_path: Path) -> None:
         parallelism=Parallelism(workers=2, envs_per_worker=1),
     )
 
-    assert run.run_dir == tmp_path / "SBRT2026" / "osnr_margin_sweep" / "20260512-143000"
+    assert run.run_dir == tmp_path / "LAOP2026" / "osnr_margin_sweep" / "20260512-143000"
     assert run.artifact_path("episodes") == run.run_dir / "episodes.csv"
     assert run.artifact_path("summary") == run.run_dir / "summary.csv"
     assert run.metadata_path == run.run_dir / "metadata.json"

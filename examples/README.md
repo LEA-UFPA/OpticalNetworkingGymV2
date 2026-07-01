@@ -52,6 +52,6 @@ single_rl_training = Parallelism(workers=1, envs_per_worker=8)
 rl_sweep = Parallelism(workers=4, envs_per_worker=8)
 ```
 
-`quickstart/` contains first-path examples. `SBRT2026/` contains publication
+`quickstart/` contains first-path examples. `LAOP2026/` contains publication
 sweeps and trace scripts. Advanced examples may use `ScenarioConfig` directly
 when the example is about custom configuration.

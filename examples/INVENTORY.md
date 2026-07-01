@@ -5,9 +5,9 @@
 - `quickstart/basic_first_fit.py`: first-path canonical API example.
 - `basic_first_fit.py`: compatibility entry point for the first-fit example.
 - `env_test.py`: visual smoke report.
-- `SBRT2026/osnr_margin_sweep.py`: publication margin sweep.
-- `SBRT2026/trace_disruptions.py`: disruption trace script.
-- `SBRT2026/judge_heuristics_load_sweep.py`: SBRT2026 entry point for judge heuristic sweep.
+- `LAOP2026/osnr_margin_sweep.py`: publication margin sweep.
+- `LAOP2026/trace_disruptions.py`: disruption trace script.
+- `LAOP2026/judge_heuristics_load_sweep.py`: LAOP2026 entry point for judge heuristic sweep.
 
 ## keep-advanced
 

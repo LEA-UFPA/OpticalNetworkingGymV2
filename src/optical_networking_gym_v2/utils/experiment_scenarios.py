@@ -156,7 +156,7 @@ def build_nobel_eu_graph_load_scenario(
         max_span_length_km=80.0,
         default_attenuation_db_per_km=0.2,
         default_noise_figure_db=4.5,
-        bit_rates=(10, 40, 100, 400),
+        bit_rates=(48, 120, 240, 480),
         load=load,
         mean_holding_time=mean_holding_time,
         qot_constraint="ASE+NLI",

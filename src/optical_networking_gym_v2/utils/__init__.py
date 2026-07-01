@@ -20,7 +20,7 @@ from .experiment_utils import (
     float_percentile,
     float_std,
     run_first_fit_sweep,
-    select_disruption_aware_first_fit_policy,
+    select_ff_qot_aware_policy,
     select_masked_first_fit_policy,
 )
 from .sweep_reporting import (
@@ -63,7 +63,7 @@ __all__ = [
     "float_mean",
     "float_percentile",
     "float_std",
-    "select_disruption_aware_first_fit_policy",
+    "select_ff_qot_aware_policy",
     "select_masked_first_fit_policy",
     "run_first_fit_sweep",
     "run_cases",

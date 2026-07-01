@@ -16,7 +16,8 @@ from optical_networking_gym_v2 import (
     ScenarioConfig,
     get_modulations,
     make_env,
-    select_disruption_aware_first_fit_action,
+    select_ff_qot_aware_action,
+    select_ff_qota_optimized_action,
     select_first_fit_action,
     select_highest_snr_first_fit_runtime_action,
     select_jocn_ls_bm_ksp_action,
@@ -267,11 +268,11 @@ def select_masked_first_fit_policy(env: object, info: dict[str, object]) -> int:
     return int(select_first_fit_action(mask))
 
 
-def select_disruption_aware_first_fit_policy(env: object, info: dict[str, object]) -> int:
+def select_ff_qot_aware_policy(env: object, info: dict[str, object]) -> int:
     del info
     if not hasattr(env, "heuristic_context"):
-        raise RuntimeError("disruption-aware first-fit requires an env with heuristic_context()")
-    return int(select_disruption_aware_first_fit_action(env.heuristic_context()))
+        raise RuntimeError("ff_qot_aware requires an env with heuristic_context()")
+    return int(select_ff_qot_aware_action(env.heuristic_context()))
 
 
 def select_policy_action(policy_name: str, env: object, info: dict[str, object]) -> int:
@@ -286,8 +287,10 @@ def select_policy_action(policy_name: str, env: object, info: dict[str, object])
         return int(select_jocn_ksp_lb_bm_action(env.heuristic_context()))
     if key in {"first_fit", "ksp-ff-bm"}:
         return select_masked_first_fit_policy(env, info)
-    if key in {"disruption_aware_first_fit", "disruption-aware-first-fit"}:
-        return int(select_disruption_aware_first_fit_action(env.heuristic_context()))
+    if key in {"disruption_aware_first_fit", "disruption-aware-first-fit", "ff_qot_aware", "ff-qot-aware"}:
+        return int(select_ff_qot_aware_action(env.heuristic_context()))
+    if key in {"relaxed_disruption_aware_first_fit", "relaxed-disruption-aware-first-fit", "ff_qota_optimized", "ff-qota-optimized"}:
+        return int(select_ff_qota_optimized_action(env.heuristic_context()))
     if key in {"random", "random_runtime"}:
         return int(select_random_runtime_action(env.heuristic_context()))
     if key in {"load_balancing", "load-balancing"}:
@@ -779,7 +782,7 @@ __all__ = [
     "float_percentile",
     "float_std",
     "run_first_fit_sweep",
-    "select_disruption_aware_first_fit_policy",
+    "select_ff_qot_aware_policy",
     "select_masked_first_fit_policy",
     "select_policy_action",
 ]
