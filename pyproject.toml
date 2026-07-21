@@ -12,6 +12,7 @@ dependencies = ["gymnasium", "networkx", "numpy"]
 
 [project.optional-dependencies]
 dev = ["pytest", "Cython>=3.0"]
+gui = ["PySide6>=6.5", "matplotlib>=3.7"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 from pathlib import Path
@@ -69,37 +70,46 @@ policy_styles = {
 
 margins = [0.0, 3.0]
 fig, axes = plt.subplots(1, 2, figsize=(14, 5.5), sharey=True, dpi=200)
+fig.patch.set_facecolor("#fafafa")
 
 for idx, margin in enumerate(margins):
     ax = axes[idx]
+    ax.set_facecolor("#ffffff")
     
     # Filtrar dados para a margem atual
     sub_daff = df_daff[df_daff["margin"] == margin].sort_values("load")
     sub_ff = df_ff[df_ff["margin"] == margin].sort_values("load")
     sub_relaxed = df_relaxed[df_relaxed["margin"] == margin].sort_values("load")
     
-    # Plotar as curvas de Probabilidade de Bloqueio (em porcentagem de 0 a 100%)
-    ax.plot(sub_ff["load"], sub_ff["blocking_rate"] * 100, **policy_styles["legacy"])
-    ax.plot(sub_daff["load"], sub_daff["blocking_rate"] * 100, **policy_styles["daff_orig"])
-    ax.plot(sub_relaxed["load"], sub_relaxed["blocking_rate"] * 100, **policy_styles["daff_relax"])
+    # Tratamento para PB zero: plota no limite inferior (1e-3)
+    y_ff = np.where(sub_ff["blocking_rate"] == 0, 1e-3, sub_ff["blocking_rate"])
+    y_daff = np.where(sub_daff["blocking_rate"] == 0, 1e-3, sub_daff["blocking_rate"])
+    y_relaxed = np.where(sub_relaxed["blocking_rate"] == 0, 1e-3, sub_relaxed["blocking_rate"])
+    
+    # Plotar as curvas de Probabilidade de Bloqueio em fração
+    ax.plot(sub_ff["load"], y_ff, **policy_styles["legacy"])
+    ax.plot(sub_daff["load"], y_daff, **policy_styles["daff_orig"])
+    ax.plot(sub_relaxed["load"], y_relaxed, **policy_styles["daff_relax"])
     
     # Ajustes finos do layout
     ax.set_title(f"Margem de Admissão: {margin:.1f} dB", fontsize=12, fontweight="bold", pad=10)
     ax.set_xlabel("Carga de tráfego (Erlang)", labelpad=8)
     ax.set_xticks(sorted(sub_daff["load"].unique()))
-    ax.grid(True, linestyle="--", alpha=0.5)
+    
+    # Grid em ambas escalas do log Y
+    ax.grid(True, which="both", linestyle="--", alpha=0.35)
     
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     
+    # Configuração de Escala Logarítmica padrão (10^-3 a 10^1)
+    ax.set_yscale('log')
+    ax.set_ylim(10**-3, 10**1)
+    
     if idx == 0:
-        ax.set_ylabel("Probabilidade de Bloqueio na Admissão (%)", fontsize=11, fontweight="bold", labelpad=8)
-        
-    # Formatação do eixo Y em porcentagem linear (0 a 100%)
-    ax.yaxis.set_major_formatter(mticker.PercentFormatter(decimals=0))
-    ax.set_ylim(-2, 102)
+        ax.set_ylabel("Probabilidade de Bloqueio (Fração)", fontsize=11, fontweight="bold", labelpad=8)
 
-fig.suptitle("Probabilidade de Bloqueio de Serviços na Admissão (Escala Linear)\nFFQoT_Aware vs FF Legada vs FFQoTA_Otimizada (Nobel-EU, NLI, 1000 requisições)", 
+fig.suptitle("Probabilidade de Bloqueio na Admissão (Escala Logarítmica)\nFFQoT_Aware vs FF Legada vs FFQoTA_Otimizada (Nobel-EU, NLI, 1000 requisições)", 
              y=1.02, fontsize=13, fontweight="bold")
 
 # Adicionar legenda na parte inferior centralizada
@@ -116,6 +126,6 @@ fig.savefig(out_path_artifact, bbox_inches="tight")
 fig.savefig(out_path_local, bbox_inches="tight")
 plt.close(fig)
 
-print(f"Gráfico de bloqueio normal gerado com sucesso!")
+print(f"Gráfico de bloqueio padrão (Logarítmico, Fração) gerado com sucesso!")
 print(f"Salvo localmente em: {out_path_local}")
 print(f"Salvo nos artefatos em: {out_path_artifact}")
