@@ -1,0 +1,41 @@
+[
+  {
+    "Heur\u00edstica": "DAFF Original",
+    "Tempo (s)": "1.421s",
+    "Processados": 1000,
+    "Aceitos": 817,
+    "Atendidos Final": 817,
+    "Bloqueios Rec. (Espectro)": 0,
+    "Bloqueios OSNR (Admiss\u00e3o)": 0,
+    "Tx Bloqueio Global": "18.30%",
+    "Derrubados (Quedas)": 0,
+    "Quedas por Disrup\u00e7\u00e3o": 0,
+    "Perda Efetiva": "18.30%"
+  },
+  {
+    "Heur\u00edstica": "DAFF Relaxada",
+    "Tempo (s)": "1.370s",
+    "Processados": 1000,
+    "Aceitos": 817,
+    "Atendidos Final": 817,
+    "Bloqueios Rec. (Espectro)": 0,
+    "Bloqueios OSNR (Admiss\u00e3o)": 0,
+    "Tx Bloqueio Global": "18.30%",
+    "Derrubados (Quedas)": 0,
+    "Quedas por Disrup\u00e7\u00e3o": 0,
+    "Perda Efetiva": "18.30%"
+  },
+  {
+    "Heur\u00edstica": "First Fit Padr\u00e3o",
+    "Tempo (s)": "1.049s",
+    "Processados": 1000,
+    "Aceitos": 817,
+    "Atendidos Final": 817,
+    "Bloqueios Rec. (Espectro)": 0,
+    "Bloqueios OSNR (Admiss\u00e3o)": 0,
+    "Tx Bloqueio Global": "18.30%",
+    "Derrubados (Quedas)": 0,
+    "Quedas por Disrup\u00e7\u00e3o": 0,
+    "Perda Efetiva": "18.30%"
+  }
+]

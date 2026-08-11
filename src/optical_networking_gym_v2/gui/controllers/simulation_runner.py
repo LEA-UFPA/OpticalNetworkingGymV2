@@ -113,66 +113,127 @@ def _run_single_simulation_task(task_params: dict[str, Any]) -> dict[str, Any]:
         if heuristic_fn is None:
             raise ValueError(f"Heurística com ID '{heuristic_id}' não encontrada nos módulos.")
 
-        # Loop de simulação do episódio
-        episode_seed = config.seed if config.seed is not None else 42
-        _, info = env.reset(seed=episode_seed)
+        # Loop de simulação dos episódios
+        episodes = task_params.get("episodes", 1)
+        base_seed = task_params.get("seed")
 
-        while True:
-            if category == "masked":
-                mask = info.get("mask")
-                if mask is None:
-                    mask = env.action_masks()
-                action = int(heuristic_fn(mask))
+        accumulated_metrics = {
+            "services_processed": 0.0,
+            "services_accepted": 0.0,
+            "services_blocked_resources": 0.0,
+            "services_blocked_qot": 0.0,
+            "services_rejected_by_agent": 0.0,
+            "bit_rate_requested": 0.0,
+            "bit_rate_provisioned": 0.0,
+            "disrupted_services": 0.0,
+            "services_dropped_qot": 0.0,
+            "service_blocking_rate": 0.0,
+            "service_served_rate": 0.0,
+            "bit_rate_blocking_rate": 0.0,
+            "disrupted_services_rate": 0.0,
+            "episode_time_s": 0.0,
+        }
+
+        modulation_histograms = []
+        last_slot_allocation_snapshot = None
+        episode_seed = base_seed if base_seed is not None else 42
+
+        for ep_idx in range(episodes):
+            ep_start_time = time.time()
+            # Gera sementes determinísticas para múltiplos episódios
+            current_seed = (episode_seed + ep_idx) if episode_seed is not None else None
+            _, info = env.reset(seed=current_seed)
+
+            while True:
+                if category == "masked":
+                    mask = info.get("mask")
+                    if mask is None:
+                        mask = env.action_masks()
+                    action = int(heuristic_fn(mask))
+                else:
+                    context = env.heuristic_context()
+                    action = int(heuristic_fn(context))
+
+                _, _, terminated, truncated, info = env.step(action)
+                if terminated or truncated:
+                    break
+
+            simulator = env.simulator
+            if simulator.statistics is None:
+                raise RuntimeError("As estatísticas do simulador não estão disponíveis.")
+
+            snapshot = simulator.statistics.snapshot()
+            ep_time = time.time() - ep_start_time
+
+            accumulated_metrics["services_processed"] += float(snapshot.episode_services_processed)
+            accumulated_metrics["services_accepted"] += float(snapshot.episode_services_accepted)
+            accumulated_metrics["services_blocked_resources"] += float(snapshot.episode_services_blocked_resources)
+            accumulated_metrics["services_blocked_qot"] += float(snapshot.episode_services_blocked_qot)
+            accumulated_metrics["services_rejected_by_agent"] += float(snapshot.episode_services_rejected_by_agent)
+            accumulated_metrics["bit_rate_requested"] += float(snapshot.episode_bit_rate_requested)
+            accumulated_metrics["bit_rate_provisioned"] += float(snapshot.episode_bit_rate_provisioned)
+            accumulated_metrics["disrupted_services"] += float(snapshot.episode_disrupted_services)
+            accumulated_metrics["services_dropped_qot"] += float(snapshot.episode_services_dropped_qot)
+            accumulated_metrics["service_blocking_rate"] += float(snapshot.episode_service_blocking_rate)
+            accumulated_metrics["service_served_rate"] += float(snapshot.episode_service_served_rate)
+            accumulated_metrics["bit_rate_blocking_rate"] += float(snapshot.episode_bit_rate_blocking_rate)
+            accumulated_metrics["disrupted_services_rate"] += float(snapshot.episode_disrupted_services_rate)
+            accumulated_metrics["episode_time_s"] += float(ep_time)
+
+            # Extrai apenas as contagens (counts) do histograma (removendo IDs de modulação de tuplas)
+            if snapshot.episode_modulation_histogram:
+                counts = [
+                    float(item[1]) if isinstance(item, (tuple, list)) else float(item)
+                    for item in snapshot.episode_modulation_histogram
+                ]
             else:
-                context = env.heuristic_context()
-                action = int(heuristic_fn(context))
+                counts = [0.0] * 6
+            modulation_histograms.append(counts)
 
-            _, _, terminated, truncated, info = env.step(action)
-            if terminated or truncated:
-                break
+            # Captura a alocação de slots do último episódio para visualização na GUI
+            if ep_idx == episodes - 1:
+                try:
+                    state = simulator.state
+                    if state is not None and hasattr(state, 'slot_allocation'):
+                        import numpy as np
+                        last_slot_allocation_snapshot = np.asarray(
+                            state.slot_allocation, dtype=np.int32
+                        ).tolist()
+                except Exception:
+                    last_slot_allocation_snapshot = None
 
-        # Coleta os snapshots de estatísticas ao fim do episódio
-        simulator = env.simulator
-        if simulator.statistics is None:
-            raise RuntimeError("As estatísticas do simulador não estão disponíveis.")
+        # Calcula as médias
+        avg_metrics = {k: v / episodes for k, v in accumulated_metrics.items()}
 
-        snapshot = simulator.statistics.snapshot()
-        elapsed_time = time.time() - start_time
-
-        # Captura o snapshot final de alocação de slots para visualização
-        slot_allocation_snapshot = None
-        try:
-            state = simulator.state
-            if state is not None and hasattr(state, 'slot_allocation'):
-                import numpy as np
-                slot_allocation_snapshot = np.asarray(
-                    state.slot_allocation, dtype=np.int32
-                ).tolist()
-        except Exception:
-            slot_allocation_snapshot = None
+        avg_mod_hist = []
+        if modulation_histograms:
+            n_bins = len(modulation_histograms[0])
+            for bin_idx in range(n_bins):
+                avg_bin = sum(hist[bin_idx] for hist in modulation_histograms) / episodes
+                avg_mod_hist.append(avg_bin)
 
         return {
             "status": "success",
             "load": float(config.load),
             "margin": float(config.margin),
             "heuristic_id": heuristic_id,
-            "seed": episode_seed,
-            "services_processed": int(snapshot.episode_services_processed),
-            "services_accepted": int(snapshot.episode_services_accepted),
-            "services_blocked_resources": int(snapshot.episode_services_blocked_resources),
-            "services_blocked_qot": int(snapshot.episode_services_blocked_qot),
-            "services_rejected_by_agent": int(snapshot.episode_services_rejected_by_agent),
-            "bit_rate_requested": float(snapshot.episode_bit_rate_requested),
-            "bit_rate_provisioned": float(snapshot.episode_bit_rate_provisioned),
-            "disrupted_services": int(snapshot.episode_disrupted_services),
-            "services_dropped_qot": int(snapshot.episode_services_dropped_qot),
-            "service_blocking_rate": float(snapshot.episode_service_blocking_rate),
-            "service_served_rate": float(snapshot.episode_service_served_rate),
-            "bit_rate_blocking_rate": float(snapshot.episode_bit_rate_blocking_rate),
-            "disrupted_services_rate": float(snapshot.episode_disrupted_services_rate),
-            "modulation_histogram": list(snapshot.episode_modulation_histogram),
-            "episode_time_s": float(elapsed_time),
-            "slot_allocation_snapshot": slot_allocation_snapshot,
+            "seed": base_seed,
+            "services_processed": int(avg_metrics["services_processed"]),
+            "services_accepted": int(avg_metrics["services_accepted"]),
+            "services_blocked_resources": int(avg_metrics["services_blocked_resources"]),
+            "services_blocked_qot": int(avg_metrics["services_blocked_qot"]),
+            "services_rejected_by_agent": int(avg_metrics["services_rejected_by_agent"]),
+            "bit_rate_requested": float(avg_metrics["bit_rate_requested"]),
+            "bit_rate_provisioned": float(avg_metrics["bit_rate_provisioned"]),
+            "disrupted_services": int(avg_metrics["disrupted_services"]),
+            "services_dropped_qot": int(avg_metrics["services_dropped_qot"]),
+            "service_blocking_rate": float(avg_metrics["service_blocking_rate"]),
+            "service_served_rate": float(avg_metrics["service_served_rate"]),
+            "bit_rate_blocking_rate": float(avg_metrics["bit_rate_blocking_rate"]),
+            "disrupted_services_rate": float(avg_metrics["disrupted_services_rate"]),
+            "modulation_histogram": avg_mod_hist,
+            "episode_time_s": float(accumulated_metrics["episode_time_s"]),  # tempo total acumulado
+            "slot_allocation_snapshot": last_slot_allocation_snapshot,
             "error": None,
         }
 

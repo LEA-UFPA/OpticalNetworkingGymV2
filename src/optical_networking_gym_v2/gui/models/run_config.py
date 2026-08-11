@@ -253,6 +253,7 @@ class RunConfig:
         default_factory=lambda: [0.0, 1.0, 2.0, 3.0]
     )
     num_workers: int | None = None
+    episodes: int = 1
 
     @property
     def total_tasks(self) -> int:
@@ -299,6 +300,7 @@ class RunConfig:
             "measure_disruptions": self.measure_disruptions,
             "drop_on_disruption": self.drop_on_disruption,
             "mean_holding_time": self.mean_holding_time,
+            "episodes": self.episodes,
         }
 
         tasks = []

@@ -1,0 +1,12 @@
+policy,qot_constraint,load,margin,blocking_rate
+legacy_ff,ASE+NLI+RECURSO,100.0,0.0,0.0
+legacy_ff,ASE+NLI+RECURSO,150.0,0.0,0.001
+legacy_ff,ASE+NLI+RECURSO,200.0,0.0,0.006
+legacy_ff,ASE+NLI+RECURSO,250.0,0.0,0.016
+legacy_ff,ASE+NLI+RECURSO,300.0,0.0,0.027
+legacy_ff,ASE+NLI+RECURSO,350.0,0.0,0.043
+legacy_ff,ASE+NLI+RECURSO,400.0,0.0,0.055
+legacy_ff,ASE+NLI+RECURSO,450.0,0.0,0.074
+legacy_ff,ASE+NLI+RECURSO,500.0,0.0,0.084
+legacy_ff,ASE+NLI+RECURSO,550.0,0.0,0.103
+legacy_ff,ASE+NLI+RECURSO,600.0,0.0,0.117

@@ -70,6 +70,7 @@ class GUIState:
         default_factory=lambda: [0.0, 1.0, 2.0, 3.0]
     )
     num_workers: int | None = None  # None = auto
+    episodes: int = 1  # Número de episódios por ponto de simulação
 
     # ── Preferências de Interface ───────────────────────
     theme: str = "light"  # light, dark

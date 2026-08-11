@@ -1,0 +1,95 @@
+[
+  {
+    "step_index": 242,
+    "trigger_request": {
+      "service_id": 241,
+      "source_id": 23,
+      "destination_id": 3,
+      "bit_rate": 480
+    },
+    "trigger_action": 2945,
+    "trigger_outcome": {
+      "status": "accepted",
+      "accepted": true,
+      "osnr": 13.957928226921403,
+      "osnr_req": 12.8454
+    },
+    "dropped_services": [
+      {
+        "service_id": 159,
+        "source_id": 14,
+        "destination_id": 21,
+        "bit_rate": 48,
+        "path_k": 0,
+        "path_node_names": [
+          "Lyon",
+          "Zurich",
+          "Milan",
+          "Rome"
+        ],
+        "service_slot_start": 59,
+        "service_slot_end_exclusive": 60,
+        "modulation_name": "32QAM",
+        "osnr_before_refresh": 17.954433779726664,
+        "osnr_after_refresh": 16.08576169972451,
+        "delta_osnr_db": -1.8686720800021526,
+        "osnr_requirement": 18.1609,
+        "margin_to_requirement_db": -2.0751383002754906,
+        "established_osnr": 18.206743449995944,
+        "shared_link_service_count_at_establishment": 15,
+        "shared_link_service_count_after_drop": 15,
+        "disruption_count": 1,
+        "drop_reason": "osnr_below_required_margin"
+      }
+    ],
+    "dropped_count_in_step": 1,
+    "dropped_count_cumulative": 1,
+    "disrupted_count_cumulative": 1
+  },
+  {
+    "step_index": 740,
+    "trigger_request": {
+      "service_id": 739,
+      "source_id": 15,
+      "destination_id": 24,
+      "bit_rate": 480
+    },
+    "trigger_action": 5293,
+    "trigger_outcome": {
+      "status": "accepted",
+      "accepted": true,
+      "osnr": 10.832513285663195,
+      "osnr_req": 8.7296
+    },
+    "dropped_services": [
+      {
+        "service_id": 617,
+        "source_id": 24,
+        "destination_id": 16,
+        "bit_rate": 48,
+        "path_k": 0,
+        "path_node_names": [
+          "Milan",
+          "Munich",
+          "Vienna"
+        ],
+        "service_slot_start": 196,
+        "service_slot_end_exclusive": 197,
+        "modulation_name": "64QAM",
+        "osnr_before_refresh": 20.83598228889471,
+        "osnr_after_refresh": 18.470503000932045,
+        "delta_osnr_db": -2.365479287962664,
+        "osnr_requirement": 21.0135,
+        "margin_to_requirement_db": -2.542996999067956,
+        "established_osnr": 21.029595272974912,
+        "shared_link_service_count_at_establishment": 17,
+        "shared_link_service_count_after_drop": 14,
+        "disruption_count": 1,
+        "drop_reason": "osnr_below_required_margin"
+      }
+    ],
+    "dropped_count_in_step": 1,
+    "dropped_count_cumulative": 2,
+    "disrupted_count_cumulative": 2
+  }
+]

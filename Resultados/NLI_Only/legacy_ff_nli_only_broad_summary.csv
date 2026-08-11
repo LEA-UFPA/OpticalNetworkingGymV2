@@ -1,0 +1,12 @@
+policy,qot_constraint,load,margin,blocking_rate
+legacy_ff,NLI-only,100.0,0.0,0.0
+legacy_ff,NLI-only,150.0,0.0,0.0
+legacy_ff,NLI-only,200.0,0.0,0.002
+legacy_ff,NLI-only,250.0,0.0,0.013
+legacy_ff,NLI-only,300.0,0.0,0.019
+legacy_ff,NLI-only,350.0,0.0,0.026
+legacy_ff,NLI-only,400.0,0.0,0.036
+legacy_ff,NLI-only,450.0,0.0,0.054
+legacy_ff,NLI-only,500.0,0.0,0.069
+legacy_ff,NLI-only,550.0,0.0,0.083
+legacy_ff,NLI-only,600.0,0.0,0.097

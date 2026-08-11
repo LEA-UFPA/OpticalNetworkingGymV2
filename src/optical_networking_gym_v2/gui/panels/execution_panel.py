@@ -15,7 +15,8 @@ from typing import Callable, Any
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QComboBox,
-    QSlider, QPushButton, QPlainTextEdit, QGroupBox, QSplitter, QFrame
+    QSlider, QPushButton, QPlainTextEdit, QGroupBox, QSplitter, QFrame,
+    QSpinBox
 )
 
 from optical_networking_gym_v2.gui.theme import COLORS, FONT_FAMILY, FONT_SIZE_SM
@@ -138,7 +139,24 @@ class ExecutionPanel(QWidget):
         self.validation_warning.setVisible(False)
         run_layout.addWidget(self.validation_warning)
 
-        # 4. Paralelismo (Cores Slider)
+        # 4. Episódios por Ponto de Simulação (Amostras)
+        episodes_row = QWidget()
+        episodes_row_layout = QHBoxLayout(episodes_row)
+        episodes_row_layout.setContentsMargins(0, 0, 0, 0)
+
+        episodes_label = QLabel("Episódios por Ponto")
+        episodes_label.setMinimumWidth(140)
+        episodes_label.setToolTip("Número de episódios a rodar por ponto de simulação (para tirar média e reduzir variância).")
+        episodes_row_layout.addWidget(episodes_label)
+
+        self.episodes_spin = QSpinBox()
+        self.episodes_spin.setRange(1, 100)
+        self.episodes_spin.setValue(1)
+        self.episodes_spin.setToolTip("Geralmente de 1 a 10 para artigos científicos (aumenta o tempo de execução).")
+        episodes_row_layout.addWidget(self.episodes_spin, 1)
+        run_layout.addWidget(episodes_row)
+
+        # 5. Paralelismo (Cores Slider)
         cores_row = QWidget()
         cores_row_layout = QVBoxLayout(cores_row)
         cores_row_layout.setContentsMargins(0, 0, 0, 0)
@@ -408,7 +426,8 @@ class ExecutionPanel(QWidget):
             heuristic_ids=state.selected_heuristics,
             sweep_loads=sweep_loads,
             sweep_margins=sweep_margins,
-            num_workers=int(self.cores_slider.value())
+            num_workers=int(self.cores_slider.value()),
+            episodes=int(self.episodes_spin.value())
         )
 
     # ── Interface Pública para Controle Externo (MainWindow) ────────────
@@ -514,6 +533,9 @@ class ExecutionPanel(QWidget):
         self.loads_input.setText(", ".join(map(str, state.sweep_loads)))
         self.margins_input.setText(", ".join(map(str, state.sweep_margins)))
 
+        # Episódios por ponto
+        self.episodes_spin.setValue(state.episodes)
+
         # Cores Slider
         workers = state.num_workers if state.num_workers is not None else max(1, self._max_cores - 1)
         self.cores_slider.setValue(workers)
@@ -553,6 +575,9 @@ class ExecutionPanel(QWidget):
                 state.sweep_margins = parse_float_list(self.margins_input.text())
             except ValueError:
                 pass  # Mantém valor anterior se inválido
+
+        # Episódios
+        state.episodes = int(self.episodes_spin.value())
 
         # Cores
         state.num_workers = int(self.cores_slider.value())

@@ -1,0 +1,293 @@
+[
+  {
+    "step_index": 59,
+    "trigger_request": {
+      "service_id": 58,
+      "source_id": 4,
+      "destination_id": 15,
+      "bit_rate": 240
+    },
+    "trigger_action": 355,
+    "trigger_outcome": {
+      "status": "accepted",
+      "accepted": true,
+      "osnr": 17.290492514464205,
+      "osnr_req": 17.1609
+    },
+    "dropped_services": [
+      {
+        "service_id": 12,
+        "source_id": 19,
+        "destination_id": 4,
+        "bit_rate": 48,
+        "path_k": 0,
+        "path_node_names": [
+          "Berlin",
+          "Hamburg",
+          "Amsterdam",
+          "Brussels",
+          "Paris"
+        ],
+        "service_slot_start": 23,
+        "service_slot_end_exclusive": 24,
+        "modulation_name": "64QAM",
+        "osnr_before_refresh": 20.036590747412262,
+        "osnr_after_refresh": 18.862523533740678,
+        "delta_osnr_db": -1.1740672136715844,
+        "osnr_requirement": 20.0135,
+        "margin_to_requirement_db": -1.1509764662593227,
+        "established_osnr": 20.819559526446284,
+        "shared_link_service_count_at_establishment": 3,
+        "shared_link_service_count_after_drop": 20,
+        "disruption_count": 1,
+        "drop_reason": "osnr_below_required_margin"
+      }
+    ],
+    "dropped_count_in_step": 1,
+    "dropped_count_cumulative": 1,
+    "disrupted_count_cumulative": 1
+  },
+  {
+    "step_index": 63,
+    "trigger_request": {
+      "service_id": 62,
+      "source_id": 18,
+      "destination_id": 13,
+      "bit_rate": 480
+    },
+    "trigger_action": 744,
+    "trigger_outcome": {
+      "status": "accepted",
+      "accepted": true,
+      "osnr": 14.981598502450744,
+      "osnr_req": 14.2406
+    },
+    "dropped_services": [
+      {
+        "service_id": 0,
+        "source_id": 18,
+        "destination_id": 0,
+        "bit_rate": 48,
+        "path_k": 0,
+        "path_node_names": [
+          "Amsterdam",
+          "Hamburg",
+          "Berlin",
+          "Copenhagen",
+          "Oslo"
+        ],
+        "service_slot_start": 0,
+        "service_slot_end_exclusive": 1,
+        "modulation_name": "64QAM",
+        "osnr_before_refresh": 19.406590439542498,
+        "osnr_after_refresh": 18.959780511323487,
+        "delta_osnr_db": -0.446809928219011,
+        "osnr_requirement": 20.0135,
+        "margin_to_requirement_db": -1.0537194886765135,
+        "established_osnr": 20.180690067178464,
+        "shared_link_service_count_at_establishment": 0,
+        "shared_link_service_count_after_drop": 13,
+        "disruption_count": 1,
+        "drop_reason": "osnr_below_required_margin"
+      }
+    ],
+    "dropped_count_in_step": 1,
+    "dropped_count_cumulative": 2,
+    "disrupted_count_cumulative": 2
+  },
+  {
+    "step_index": 252,
+    "trigger_request": {
+      "service_id": 251,
+      "source_id": 1,
+      "destination_id": 15,
+      "bit_rate": 480
+    },
+    "trigger_action": 1385,
+    "trigger_outcome": {
+      "status": "accepted",
+      "accepted": true,
+      "osnr": 9.530839250435895,
+      "osnr_req": 7.7296
+    },
+    "dropped_services": [
+      {
+        "service_id": 68,
+        "source_id": 10,
+        "destination_id": 1,
+        "bit_rate": 48,
+        "path_k": 2,
+        "path_node_names": [
+          "Athens",
+          "Rome",
+          "Milan",
+          "Munich",
+          "Frankfurt"
+        ],
+        "service_slot_start": 38,
+        "service_slot_end_exclusive": 39,
+        "modulation_name": "32QAM",
+        "osnr_before_refresh": 16.593772753993335,
+        "osnr_after_refresh": 16.051333715091452,
+        "delta_osnr_db": -0.5424390389018825,
+        "osnr_requirement": 17.1609,
+        "margin_to_requirement_db": -1.1095662849085492,
+        "established_osnr": 17.167770495765986,
+        "shared_link_service_count_at_establishment": 14,
+        "shared_link_service_count_after_drop": 24,
+        "disruption_count": 1,
+        "drop_reason": "osnr_below_required_margin"
+      }
+    ],
+    "dropped_count_in_step": 1,
+    "dropped_count_cumulative": 3,
+    "disrupted_count_cumulative": 3
+  },
+  {
+    "step_index": 299,
+    "trigger_request": {
+      "service_id": 298,
+      "source_id": 25,
+      "destination_id": 2,
+      "bit_rate": 480
+    },
+    "trigger_action": 1053,
+    "trigger_outcome": {
+      "status": "accepted",
+      "accepted": true,
+      "osnr": 12.999158751777172,
+      "osnr_req": 11.8454
+    },
+    "dropped_services": [
+      {
+        "service_id": 206,
+        "source_id": 25,
+        "destination_id": 5,
+        "bit_rate": 48,
+        "path_k": 2,
+        "path_node_names": [
+          "Bordeaux",
+          "Paris",
+          "Strasbourg",
+          "Frankfurt",
+          "Hamburg",
+          "Berlin",
+          "Warsaw"
+        ],
+        "service_slot_start": 114,
+        "service_slot_end_exclusive": 115,
+        "modulation_name": "16QAM",
+        "osnr_before_refresh": 14.167391163867453,
+        "osnr_after_refresh": 12.97300721554099,
+        "delta_osnr_db": -1.1943839483264629,
+        "osnr_requirement": 14.2406,
+        "margin_to_requirement_db": -1.2675927844590102,
+        "established_osnr": 14.30697679048068,
+        "shared_link_service_count_at_establishment": 43,
+        "shared_link_service_count_after_drop": 48,
+        "disruption_count": 1,
+        "drop_reason": "osnr_below_required_margin"
+      }
+    ],
+    "dropped_count_in_step": 1,
+    "dropped_count_cumulative": 4,
+    "disrupted_count_cumulative": 4
+  },
+  {
+    "step_index": 560,
+    "trigger_request": {
+      "service_id": 559,
+      "source_id": 25,
+      "destination_id": 2,
+      "bit_rate": 480
+    },
+    "trigger_action": 4979,
+    "trigger_outcome": {
+      "status": "accepted",
+      "accepted": true,
+      "osnr": 12.605498056182839,
+      "osnr_req": 11.8454
+    },
+    "dropped_services": [
+      {
+        "service_id": 551,
+        "source_id": 23,
+        "destination_id": 25,
+        "bit_rate": 48,
+        "path_k": 0,
+        "path_node_names": [
+          "Strasbourg",
+          "Frankfurt",
+          "Hamburg",
+          "Berlin",
+          "Warsaw"
+        ],
+        "service_slot_start": 193,
+        "service_slot_end_exclusive": 194,
+        "modulation_name": "32QAM",
+        "osnr_before_refresh": 17.210848035785247,
+        "osnr_after_refresh": 14.23404384507361,
+        "delta_osnr_db": -2.9768041907116363,
+        "osnr_requirement": 17.1609,
+        "margin_to_requirement_db": -2.9268561549263907,
+        "established_osnr": 17.190962905755896,
+        "shared_link_service_count_at_establishment": 27,
+        "shared_link_service_count_after_drop": 27,
+        "disruption_count": 1,
+        "drop_reason": "osnr_below_required_margin"
+      }
+    ],
+    "dropped_count_in_step": 1,
+    "dropped_count_cumulative": 5,
+    "disrupted_count_cumulative": 5
+  },
+  {
+    "step_index": 891,
+    "trigger_request": {
+      "service_id": 890,
+      "source_id": 1,
+      "destination_id": 5,
+      "bit_rate": 480
+    },
+    "trigger_action": 1009,
+    "trigger_outcome": {
+      "status": "accepted",
+      "accepted": true,
+      "osnr": 11.943693571581697,
+      "osnr_req": 11.8454
+    },
+    "dropped_services": [
+      {
+        "service_id": 815,
+        "source_id": 1,
+        "destination_id": 19,
+        "bit_rate": 48,
+        "path_k": 0,
+        "path_node_names": [
+          "Athens",
+          "Rome",
+          "Milan",
+          "Zurich",
+          "Strasbourg",
+          "Paris"
+        ],
+        "service_slot_start": 119,
+        "service_slot_end_exclusive": 120,
+        "modulation_name": "32QAM",
+        "osnr_before_refresh": 16.886335486934446,
+        "osnr_after_refresh": 16.049241601435007,
+        "delta_osnr_db": -0.8370938854994385,
+        "osnr_requirement": 17.1609,
+        "margin_to_requirement_db": -1.1116583985649946,
+        "established_osnr": 17.185977646816525,
+        "shared_link_service_count_at_establishment": 22,
+        "shared_link_service_count_after_drop": 25,
+        "disruption_count": 1,
+        "drop_reason": "osnr_below_required_margin"
+      }
+    ],
+    "dropped_count_in_step": 1,
+    "dropped_count_cumulative": 6,
+    "disrupted_count_cumulative": 6
+  }
+]
