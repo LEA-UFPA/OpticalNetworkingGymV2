@@ -46,6 +46,7 @@ class StepInfo:
             "chosen_path_index": transition.chosen_path_index,
             "chosen_slot": transition.chosen_slot,
             "chosen_modulation_index": transition.chosen_modulation_index,
+            "service_num_slots": transition.allocation.service_num_slots,
             "fragmentation_shannon_entropy": float(transition.fragmentation_shannon_entropy),
             "fragmentation_route_cuts": float(transition.fragmentation_route_cuts),
             "fragmentation_route_rss": float(transition.fragmentation_route_rss),

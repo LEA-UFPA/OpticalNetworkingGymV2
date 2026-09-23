@@ -9,8 +9,15 @@ build/
 dist/
 *.egg-info/
 
+*.pyd
+*.so
+
 .venv/
 venv/
+
+Resultados/
+results/
+plots/
 
 benchmarks/*.json
 benchmarks/*.jsonl

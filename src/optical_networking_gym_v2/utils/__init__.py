@@ -35,6 +35,10 @@ from .sweep_reporting import (
     run_cases,
     write_csv_rows,
 )
+from .drive_sync import (
+    get_drive_results_dir,
+    sync_results_to_drive,
+)
 
 __all__ = [
     "DEFAULT_MODULATION_NAMES",
@@ -63,9 +67,12 @@ __all__ = [
     "float_mean",
     "float_percentile",
     "float_std",
+    "get_drive_results_dir",
     "select_ff_qot_aware_policy",
     "select_masked_first_fit_policy",
+    "sync_results_to_drive",
     "run_first_fit_sweep",
     "run_cases",
     "write_csv_rows",
 ]
+

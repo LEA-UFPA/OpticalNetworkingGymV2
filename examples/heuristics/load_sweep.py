@@ -6,13 +6,11 @@ from pathlib import Path
 from optical_networking_gym_v2 import make_env, select_first_fit_action, set_topology_dir
 
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-TOPOLOGY_DIR = REPO_ROOT / "examples" / "topologies"
+REPO_ROOT = Path(__file__).resolve().parents[2]
 RESULTS_DIR = Path(__file__).resolve().parents[1] / "results"
 
 
 def run_load_sweep(loads: tuple[float, ...] = (100.0, 200.0, 300.0, 400.0)) -> Path:
-    set_topology_dir(TOPOLOGY_DIR)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     output_path = RESULTS_DIR / "load_sweep__first_fit__nobel-eu.csv"
 
@@ -36,7 +34,6 @@ def run_load_sweep(loads: tuple[float, ...] = (100.0, 200.0, 300.0, 400.0)) -> P
                 load=load,
                 episode_length=100,
                 modulations_to_consider=4,
-                topology_dir=TOPOLOGY_DIR,
             )
             _, info = env.reset(seed=42)
             total_reward = 0.0

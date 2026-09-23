@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Mapping
+from typing import TYPE_CHECKING, Any, Mapping
+
+if TYPE_CHECKING:
+    from optical_networking_gym_v2.jax import GymnasiumJaxOpticalEnv
 
 from optical_networking_gym_v2.config.scenario import ScenarioConfig
 from optical_networking_gym_v2.contracts.enums import MaskMode, RewardProfile, TrafficMode
@@ -39,24 +42,28 @@ def make_env(
     traffic_mode: TrafficMode = TrafficMode.DYNAMIC,
     traffic_source: object | None = None,
     static_traffic_path: str | Path | None = None,
-    mask_mode: MaskMode = MaskMode.RESOURCE_AND_QOT,
-    reward_profile: RewardProfile = RewardProfile.BALANCED,
-    qot_constraint: str = "ASE+NLI",
+    mask_mode: MaskMode | object = _UNSET,
+    reward_profile: RewardProfile | object = _UNSET,
+    qot_constraint: str | object = _UNSET,
     channel_width: float | object = _UNSET,
     frequency_start: float | object = _UNSET,
     frequency_slot_bandwidth: float | object = _UNSET,
     launch_power_dbm: float | object = _UNSET,
     margin: float | object = _UNSET,
     bandwidth: float | None = None,
-    measure_disruptions: bool = False,
-    drop_on_disruption: bool = False,
-    enable_observation: bool = True,
-    enable_action_mask: bool = True,
-    include_mask_in_info: bool = True,
+    measure_disruptions: bool | object = _UNSET,
+    drop_on_disruption: bool | object = _UNSET,
+    enable_observation: bool | object = _UNSET,
+    enable_action_mask: bool | object = _UNSET,
+    include_mask_in_info: bool | object = _UNSET,
     capture_traffic_table: bool = False,
     capture_step_trace: bool = False,
-) -> OpticalEnv:
-    """Build an :class:`OpticalEnv` from a scenario preset, complete config, or flat facade.
+    backend: str = "cpu",
+) -> OpticalEnv | GymnasiumJaxOpticalEnv:
+    """Build an :class:`OpticalEnv` or :class:`GymnasiumJaxOpticalEnv` from a scenario preset, complete config, or flat facade.
+    
+    Backend:
+        `backend`: "cpu" (default) for standard Cython/CPU backend or "jax" for JAX GPU-accelerated backend.
 
     Topology:
         `scenario`: Canonical preset name such as `ring4_quickstart` or an
@@ -138,6 +145,14 @@ def make_env(
         _add_if_set(scenario_overrides, "launch_power_dbm", launch_power_dbm)
         _add_if_set(scenario_overrides, "margin", margin)
         _add_if_set(scenario_overrides, "bandwidth", bandwidth)
+        _add_if_set(scenario_overrides, "mask_mode", mask_mode)
+        _add_if_set(scenario_overrides, "reward_profile", reward_profile)
+        _add_if_set(scenario_overrides, "qot_constraint", qot_constraint)
+        _add_if_set(scenario_overrides, "measure_disruptions", measure_disruptions)
+        _add_if_set(scenario_overrides, "drop_on_disruption", drop_on_disruption)
+        _add_if_set(scenario_overrides, "enable_observation", enable_observation)
+        _add_if_set(scenario_overrides, "enable_action_mask", enable_action_mask)
+        _add_if_set(scenario_overrides, "include_mask_in_info", include_mask_in_info)
         resolved_config = build_scenario(scenario, **scenario_overrides)
     else:
         if topology_name is None:
@@ -166,11 +181,11 @@ def make_env(
             mean_holding_time=_value_or_default(mean_holding_time, 100.0),
             mean_inter_arrival_time=mean_inter_arrival_time,
             static_traffic_path=static_traffic_path,
-            mask_mode=mask_mode,
-            reward_profile=reward_profile,
-            qot_constraint=qot_constraint,
-            measure_disruptions=measure_disruptions,
-            drop_on_disruption=drop_on_disruption,
+            mask_mode=_value_or_default(mask_mode, MaskMode.RESOURCE_AND_QOT),
+            reward_profile=_value_or_default(reward_profile, RewardProfile.BALANCED),
+            qot_constraint=_value_or_default(qot_constraint, "ASE+NLI"),
+            measure_disruptions=_value_or_default(measure_disruptions, False),
+            drop_on_disruption=_value_or_default(drop_on_disruption, False),
             channel_width=_value_or_default(channel_width, 12.5),
             frequency_start=_value_or_default(frequency_start, (3e8 / 1565e-9)),
             frequency_slot_bandwidth=_value_or_default(frequency_slot_bandwidth, 12.5e9),
@@ -179,9 +194,9 @@ def make_env(
             bandwidth=bandwidth,
             modulations=get_modulations(modulation_input),  # type: ignore[arg-type]
             modulations_to_consider=modulations_to_consider,
-            enable_observation=enable_observation,
-            enable_action_mask=enable_action_mask,
-            include_mask_in_info=include_mask_in_info,
+            enable_observation=_value_or_default(enable_observation, True),
+            enable_action_mask=_value_or_default(enable_action_mask, True),
+            include_mask_in_info=_value_or_default(include_mask_in_info, True),
             capture_traffic_table=capture_traffic_table,
             capture_step_trace=capture_step_trace,
             seed=_value_or_default(seed, 42),
@@ -199,13 +214,25 @@ def make_env(
         default_attenuation_db_per_km=resolved_config.default_attenuation_db_per_km,
         default_noise_figure_db=resolved_config.default_noise_figure_db,
     )
-    return OpticalEnv(
-        resolved_config,
-        topology,
-        episode_length=resolved_config.episode_length,
-        capture_traffic_table=resolved_config.capture_traffic_table,
-        capture_step_trace=resolved_config.capture_step_trace,
-    )
+    if backend == "jax":
+        from optical_networking_gym_v2.jax import GymnasiumJaxOpticalEnv, topology_to_jax_params
+        jax_params = topology_to_jax_params(topology, resolved_config)
+        seed_val = 42 if resolved_config.seed is None else int(resolved_config.seed)
+        return GymnasiumJaxOpticalEnv(
+            jax_params,
+            seed=seed_val,
+            enable_observation=resolved_config.enable_observation,
+        )
+    elif backend == "cpu":
+        return OpticalEnv(
+            resolved_config,
+            topology,
+            episode_length=resolved_config.episode_length,
+            capture_traffic_table=resolved_config.capture_traffic_table,
+            capture_step_trace=resolved_config.capture_step_trace,
+        )
+    else:
+        raise ValueError(f"Unknown backend {backend!r}. Must be 'cpu' or 'jax'.")
 
 
 def _value_or_default(value: Any, default: Any) -> Any:

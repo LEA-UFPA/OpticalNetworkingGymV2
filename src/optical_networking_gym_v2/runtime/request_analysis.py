@@ -314,6 +314,9 @@ class RequestAnalysisEngine:
             self.cache_hits += 1
             return cached
 
+        if len(self._analysis_cache) >= 128:
+            self._analysis_cache.clear()
+
         analysis = self._build_analysis(state, request, include_inspection=needs_inspection)
         self._analysis_cache[cache_key] = analysis
         self.cache_misses += 1
